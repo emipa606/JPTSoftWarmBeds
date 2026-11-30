@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <!--Advanced Polyamory Beds still looks for the original [JPT] Soft Warm Beds name, so that patch never runs against this continued mod.
+      Blanket textures are shipped by Advanced Polyamory Beds. Bedding sets come from the Polyamory Beds patch.-->
+  <Operation Class="JPTools.PatchOperationFindModById">
+    <mods>
+      <li>Cantaloupe.AdvancedPolyBeds</li>
+    </mods>
+    <match Class="JPTools.PatchOperationFindModById">
+      <mods>
+        <li>Meltup.PolyamoryBeds.Vanilla</li>
+      </mods>
+      <match Class="PatchOperationSequence">
+        <success>Always</success>
+        <operations>
+          <li Class="PatchOperationConditional">
+            <xpath>Defs/ThingDef[defName="TripleAdvancedBlanket"]</xpath>
+            <nomatch Class="PatchOperationAdd">
+              <xpath>Defs</xpath>
+              <value>
+                <ThingDef ParentName="BlanketBase">
+                  <defName>TripleAdvancedBlanket</defName>
+                  <label>triple advanced blanket</label>
+                  <graphicData>
+                    <texPath>Things/Furniture/SoftWarmBeds/Blankets/AdvancedTriple/AdvancedTriple</texPath>
+                    <graphicClass>Graphic_Multi</graphicClass>
+                    <shaderType>CutoutComplex</shaderType>
+                    <drawSize>(3,2)</drawSize>
+                    <damageData>
+                      <rect>(0,0.05,3,1.95)</rect>
+                    </damageData>
+                  </graphicData>
+                  <size>(3,2)</size>
+                </ThingDef>
+                <ThingDef ParentName="BlanketBase">
+                  <defName>QuadAdvancedBlanket</defName>
+                  <label>quadra advanced blanket</label>
+                  <graphicData>
+                    <texPath>Things/Furniture/SoftWarmBeds/Blankets/AdvancedQuadra/AdvancedQuadra</texPath>
+                    <graphicClass>Graphic_Multi</graphicClass>
+                    <shaderType>CutoutComplex</shaderType>
+                    <drawSize>(4,2)</drawSize>
+                    <damageData>
+                      <rect>(0,0.05,4,1.95)</rect>
+                    </damageData>
+                  </graphicData>
+                  <size>(4,2)</size>
+                </ThingDef>
+                <ThingDef ParentName="BlanketBase">
+                  <defName>PentaAdvancedBlanket</defName>
+                  <label>penta advanced blanket</label>
+                  <graphicData>
+                    <texPath>Things/Furniture/SoftWarmBeds/Blankets/AdvancedPenta/AdvancedPenta</texPath>
+                    <graphicClass>Graphic_Multi</graphicClass>
+                    <shaderType>CutoutComplex</shaderType>
+                    <drawSize>(5,2)</drawSize>
+                    <damageData>
+                      <rect>(0,0.05,5,1.95)</rect>
+                    </damageData>
+                  </graphicData>
+                  <size>(5,2)</size>
+                </ThingDef>
+              </value>
+            </nomatch>
+          </li>
+          <li Class="PatchOperationAdd">
+            <xpath>Defs/ThingDef[defName="Bed_AdvTripleBed" or defName="Bed_AdvQuadraBed" or defName="Bed_AdvPentaBed"]</xpath>
+            <value>
+              <inspectorTabs>
+                <li>SoftWarmBeds.ITab_Bedding</li>
+              </inspectorTabs>
+            </value>
+          </li>
+          <li Class="PatchOperationAdd">
+            <xpath>Defs/ThingDef[defName="Bed_AdvTripleBed" or defName="Bed_AdvQuadraBed" or defName="Bed_AdvPentaBed"]</xpath>
+            <value>
+              <building>
+                <fixedStorageSettings>
+                  <filter>
+                    <categories>
+                      <li>Textiles</li>
+                    </categories>
+                  </filter>
+                </fixedStorageSettings>
+                <defaultStorageSettings>
+                  <filter>
+                    <categories>
+                      <li>Textiles</li>
+                    </categories>
+                  </filter>
+                </defaultStorageSettings>
+              </building>
+            </value>
+          </li>
+          <li Class="PatchOperationAdd">
+            <xpath>Defs/ThingDef[defName="Bed_AdvTripleBed" or defName="Bed_AdvQuadraBed" or defName="Bed_AdvPentaBed"]</xpath>
+            <value>
+              <uiIconPath />
+            </value>
+          </li>
+          <li Class="JPTools.PatchOperationCopy">
+            <xpath>Defs/ThingDef[defName="Bed_AdvTripleBed"]/graphicData/texPath</xpath>
+            <toXpath>Defs/ThingDef[defName="Bed_AdvTripleBed"]/uiIconPath</toXpath>
+            <append>_south</append>
+          </li>
+          <li Class="JPTools.PatchOperationCopy">
+            <xpath>Defs/ThingDef[defName="Bed_AdvQuadraBed"]/graphicData/texPath</xpath>
+            <toXpath>Defs/ThingDef[defName="Bed_AdvQuadraBed"]/uiIconPath</toXpath>
+            <append>_south</append>
+          </li>
+          <li Class="JPTools.PatchOperationCopy">
+            <xpath>Defs/ThingDef[defName="Bed_AdvPentaBed"]/graphicData/texPath</xpath>
+            <toXpath>Defs/ThingDef[defName="Bed_AdvPentaBed"]/uiIconPath</toXpath>
+            <append>_south</append>
+          </li>
+          <li Class="PatchOperationReplace">
+            <xpath>Defs/ThingDef[defName="Bed_AdvTripleBed"]/graphicData/texPath</xpath>
+            <value>
+              <texPath>Things/Furniture/SoftWarmBeds/Beds/AdvancedTriple/AdvancedTriple</texPath>
+            </value>
+          </li>
+          <li Class="PatchOperationReplace">
+            <xpath>Defs/ThingDef[defName="Bed_AdvQuadraBed"]/graphicData/texPath</xpath>
+            <value>
+              <texPath>Things/Furniture/SoftWarmBeds/Beds/AdvancedQuadra/AdvancedQuadra</texPath>
+            </value>
+          </li>
+          <li Class="PatchOperationReplace">
+            <xpath>Defs/ThingDef[defName="Bed_AdvPentaBed"]/graphicData/texPath</xpath>
+            <value>
+              <texPath>Things/Furniture/SoftWarmBeds/Beds/AdvancedPenta/AdvancedPenta</texPath>
+            </value>
+          </li>
+          <li Class="PatchOperationAdd">
+            <xpath>Defs/ThingDef[defName="Bed_AdvTripleBed"]</xpath>
+            <value>
+              <comps Inherit="True">
+                <li Class="SoftWarmBeds.CompProperties_MakeableBed">
+                  <blanketDef>TripleAdvancedBlanket</blanketDef>
+                  <beddingDef>TripleBedding</beddingDef>
+                </li>
+              </comps>
+            </value>
+          </li>
+          <li Class="PatchOperationAdd">
+            <xpath>Defs/ThingDef[defName="Bed_AdvQuadraBed"]</xpath>
+            <value>
+              <comps Inherit="True">
+                <li Class="SoftWarmBeds.CompProperties_MakeableBed">
+                  <blanketDef>QuadAdvancedBlanket</blanketDef>
+                  <beddingDef>QuadBedding</beddingDef>
+                </li>
+              </comps>
+            </value>
+          </li>
+          <li Class="PatchOperationAdd">
+            <xpath>Defs/ThingDef[defName="Bed_AdvPentaBed"]</xpath>
+            <value>
+              <comps Inherit="True">
+                <li Class="SoftWarmBeds.CompProperties_MakeableBed">
+                  <blanketDef>PentaAdvancedBlanket</blanketDef>
+                  <beddingDef>PentaBedding</beddingDef>
+                </li>
+              </comps>
+            </value>
+          </li>
+          <li Class="PatchOperationAdd">
+            <xpath>Defs/ThingDef[defName="Bed_AdvTripleBed" or defName="Bed_AdvQuadraBed" or defName="Bed_AdvPentaBed"]/statBases</xpath>
+            <value>
+              <BedRestEffectiveness Inherit="False">0.7</BedRestEffectiveness>
+            </value>
+          </li>
+          <li Class="PatchOperationAdd">
+            <xpath>Defs/ThingDef[defName="Bed_AdvTripleBed" or defName="Bed_AdvQuadraBed" or defName="Bed_AdvPentaBed"]/statBases</xpath>
+            <value>
+              <Comfort Inherit="False">0.55</Comfort>
+            </value>
+          </li>
+          <li Class="PatchOperationAdd">
+            <xpath>Defs/ThingDef[defName="Bed_AdvTripleBed" or defName="Bed_AdvQuadraBed" or defName="Bed_AdvPentaBed"]/statBases</xpath>
+            <value>
+              <BedStuffEffectMultiplierInsulation_Cold>0.6</BedStuffEffectMultiplierInsulation_Cold>
+            </value>
+          </li>
+        </operations>
+      </match>
+    </match>
+  </Operation>
+</Patch>
