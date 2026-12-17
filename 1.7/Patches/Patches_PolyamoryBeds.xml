@@ -180,7 +180,6 @@
             </value>
           </nomatch>
         </li>
-
         <li Class="PatchOperationConditional">
           <xpath>Defs/ThingDef[defName="TripleBed" or defName="QuadBed" or defName="TripleRoyalBed" or defName="QuadRoyalBed" or defName="PentaRoyalBed"]/inspectorTabs/li[text()="SoftWarmBeds.ITab_Bedding"]</xpath>
           <nomatch Class="PatchOperationAdd">
@@ -346,7 +345,6 @@
             </nomatch>
           </nomatch>
         </li>
-
         <li Class="PatchOperationAdd">
           <xpath>Defs/ThingDef[defName="TripleBed" or defName="QuadBed"]/statBases</xpath>
           <value>
@@ -421,7 +419,6 @@
             </value>
           </nomatch>
         </li>
-
         <!--Nano repair copies of the wide beds are separate defs, so the plain-bed comp does not reach them.-->
         <li Class="JPTools.PatchOperationFindModById">
           <mods>

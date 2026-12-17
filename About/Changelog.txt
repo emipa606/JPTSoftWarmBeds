@@ -1,5 +1,8 @@
 # Changelog for JPTSoftWarmBeds
 
+1.7.3 - Support for polyamory beds, thanks rfederici
+
+
 1.7.2 - Translation update
 Used DeepL to update translations for PortugueseBrazilian, ChineseTraditional, SpanishLatin
 
